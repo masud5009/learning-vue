@@ -1,6 +1,6 @@
 <template>
   <section class="page-section">
-    <h1>Home</h1>
+    <h1>{{ title }}</h1>
     <p class="lead">
       Welcome to the Home page. This area highlights core Vue topics and lets
       you test parent-child communication.
@@ -23,9 +23,13 @@
 </template>
 
 <script>
-
 export default {
   name: 'HomePage',
+  data() {
+    return {
+      title: "Props and Emits"
+    }
+  }
 }
 </script>
 

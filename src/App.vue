@@ -2,49 +2,20 @@
   <nav class="navbar">
     <div class="navbar-brand">Learn Vue</div>
     <div class="navbar-links">
-      <button class="navbar-link" :class="{ active: currentPage === 'home' }" @click="setPage('home')" type="button">
-        Home
-      </button>
-      <button class="navbar-link" :class="{ active: currentPage === 'docs' }" @click="setPage('docs')" type="button">
-        Docs
-      </button>
-      <button class="navbar-link" :class="{ active: currentPage === 'about' }" @click="setPage('about')" type="button">
-        About
-      </button>
+      <router-link class="navbar-link" to="/">Home</router-link>
+      <router-link class="navbar-link" to="/docs">Docs</router-link>
+      <router-link class="navbar-link" to="/about">About</router-link>
     </div>
   </nav>
   <main class="page">
-    <HomePage v-if="currentPage === 'home'" />
-    <DocsPage v-else-if="currentPage === 'docs'" />
-    <AboutPage v-else />
+    <router-view />
   </main>
 </template>
 
 <script>
-import HomePage from './components/HomePage.vue'
-import DocsPage from './components/DocsPage.vue'
-import AboutPage from './components/AboutPage.vue'
-
 export default {
   name: 'App',
-  components: {
-    HomePage,
-    DocsPage,
-    AboutPage
-  },
-  data() {
-    return {
-      currentPage: "home",
-    }
-  },
-  methods: {
-    setPage(page) {
-      this.currentPage = page
-    },
-    changeValueFromParent(value) {
-      this.title = value
-    }
-  }
+  components: {}
 }
 </script>
 
@@ -90,7 +61,7 @@ export default {
   color: #1f6feb;
 }
 
-.navbar-link.active {
+.navbar-link.router-link-exact-active {
   color: #1f6feb;
   border-bottom: 2px solid #1f6feb;
 }
